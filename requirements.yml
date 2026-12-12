@@ -1,0 +1,5 @@
+---
+collections:
+  - name: https://github.com/jpe-ansible/ansible-collection-platform.git
+    type: git
+    version: v0

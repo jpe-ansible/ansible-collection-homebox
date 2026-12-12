@@ -25,8 +25,8 @@
 - name: Check the Homebox admin credentials are present
   ansible.builtin.set_fact:
     homebox_api_key_admin_ready: >-
-      {{ ((bao_apps_secrets | default({})).homebox_admin_email | default('', true) | length > 0)
-         and ((bao_apps_secrets | default({})).homebox_admin_password | default('', true) | length > 0) }}
+      {{ (homebox_admin_email | default('', true) | length > 0)
+         and (homebox_admin_password | default('', true) | length > 0) }}
   no_log: true
 
 - name: Assert the Homebox admin credentials are present
@@ -34,8 +34,8 @@
     that:
       - homebox_api_key_admin_ready | bool
     fail_msg: >-
-      homebox_api_key_publish_openbao is on but bao_apps_secrets does not supply
-      homebox_admin_email and homebox_admin_password (OpenBao apps/homebox).
+      homebox_api_key_publish_openbao is on but homebox_admin_email and
+      homebox_admin_password are not both set.
     quiet: true
 
 - name: Log in to Homebox as the admin user
@@ -44,8 +44,8 @@
     method: POST
     body_format: json
     body:
-      username: "{{ bao_apps_secrets.homebox_admin_email }}"
-      password: "{{ bao_apps_secrets.homebox_admin_password }}"
+      username: "{{ homebox_admin_email }}"
+      password: "{{ homebox_admin_password }}"
       stayLoggedIn: false
     status_code: [200]
     timeout: "{{ homebox_api_timeout }}"

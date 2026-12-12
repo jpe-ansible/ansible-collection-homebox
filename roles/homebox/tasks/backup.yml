@@ -5,12 +5,24 @@
 # (homebox-backup@rustfs, homebox-backup@b2), so one failure does not skip the
 # other.
 
-# The PGDG repository and key come from the postgres role, so pg_dump matches the
-# shared server's major version. Debian's client trails that major.
-- name: Add the PGDG repository the shared PostgreSQL server uses
+- name: Validate the backup settings
+  ansible.builtin.assert:
+    that:
+      - homebox_restic_password | string | length > 0
+      - homebox_backup_rustfs_endpoint | string | length > 0
+      - homebox_backup_rustfs_access_key_id | string | length > 0
+      - homebox_backup_rustfs_secret_access_key | string | length > 0
+    fail_msg: >-
+      homebox_backup_enabled needs homebox_restic_password and the homebox_backup_rustfs_* endpoint and key pair.
+    quiet: true
+  no_log: true
+
+# Configure the PostgreSQL package source before installing its client tools.
+- name: Configure the PostgreSQL package repository
   ansible.builtin.include_role:
-    name: postgres
+    name: jacobpevans.platform.postgres
     tasks_from: main/install_pgdg.yml
+  when: homebox_database_driver == 'postgres'
 
 - name: Install restic and the PostgreSQL client for Homebox backups
   ansible.builtin.apt:
@@ -28,6 +40,7 @@
     owner: root
     group: root
     mode: "0600"
+  when: homebox_database_driver == 'postgres'
   no_log: true
 
 - name: Write the restic repository password file
