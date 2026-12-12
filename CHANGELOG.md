@@ -1,3 +1,29 @@
 # Changelog
 
+## 0.1.0 (2026-12-12)
+
+
+### Features
+
+* **homebox:** deploy Homebox as a native service with restic backups ([#2965](https://github.com/jpe-ansible/ansible-collection-homebox/issues/2965)) ([43c05a0](https://github.com/jpe-ansible/ansible-collection-homebox/commit/43c05a07e5c7f58440f9c8cd34179a34f930f600))
+* **homebox:** mint and publish a service API key ([#3032](https://github.com/jpe-ansible/ansible-collection-homebox/issues/3032)) ([c9a1d02](https://github.com/jpe-ansible/ansible-collection-homebox/commit/c9a1d027250a3527fc6c36feecb194fa5fcdefe8))
+* package the homebox role as the jacobpevans.homebox collection ([bb0cf1d](https://github.com/jpe-ansible/ansible-collection-homebox/commit/bb0cf1dcd3a9e521d8f5d56456db2c258219aaf0))
+* package the homebox role as the jacobpevans.homebox collection ([#1](https://github.com/jpe-ansible/ansible-collection-homebox/issues/1)) ([d9208ff](https://github.com/jpe-ansible/ansible-collection-homebox/commit/d9208ff82b2e749ef55fc6d749c5f5bc706baa2a))
+* **timers:** move backup and PBS jobs into the UTC maintenance window ([#3045](https://github.com/jpe-ansible/ansible-collection-homebox/issues/3045)) ([d1f89c5](https://github.com/jpe-ansible/ansible-collection-homebox/commit/d1f89c546363f2a76e97f04f76a94da301f01ead))
+
+
+### Bug Fixes
+
+* **ci:** fail the merge gate when any CI job fails ([3d71af0](https://github.com/jpe-ansible/ansible-collection-homebox/commit/3d71af0acef5dfafc27c5f5746c2f2ffe03f06c7))
+* define every backup and admin variable and keep CI within policy ([39c04ec](https://github.com/jpe-ansible/ansible-collection-homebox/commit/39c04ec67a68028d44ec978e003cb1a57a8fc6a9))
+* drop site details from the role metadata ([3a5225b](https://github.com/jpe-ansible/ansible-collection-homebox/commit/3a5225b89d2f057401cace0b2936c77fde9ff628))
+* **homebox:** derive sign-up state from a first-account flag ([#3029](https://github.com/jpe-ansible/ansible-collection-homebox/issues/3029)) ([04d6027](https://github.com/jpe-ansible/ansible-collection-homebox/commit/04d6027550171f52245e92209acc223f24b4616a))
+* **homebox:** report the API key mint and publish as changed ([#3035](https://github.com/jpe-ansible/ansible-collection-homebox/issues/3035)) ([6fccac4](https://github.com/jpe-ansible/ansible-collection-homebox/commit/6fccac456d7adea4c3afe216a273a723b3afc1c9))
+* read the admin login from role variables and hide the store token ([713f8e2](https://github.com/jpe-ansible/ansible-collection-homebox/commit/713f8e2e95562fbf9f2a97ec3d211fbfb7226d5e))
+* **restic:** set a cache directory for backup and check units ([#3028](https://github.com/jpe-ansible/ansible-collection-homebox/issues/3028)) ([475c543](https://github.com/jpe-ansible/ansible-collection-homebox/commit/475c5439ec9f792b18e2fc3e59562aabd7caadea))
+* **roles:** give release downloads a 60 s timeout ([#3502](https://github.com/jpe-ansible/ansible-collection-homebox/issues/3502)) ([f7adb11](https://github.com/jpe-ansible/ansible-collection-homebox/commit/f7adb117e403e94beefa50f14500943b6859b073))
+* skip the database dump for SQLite and name the usage section ([4a812eb](https://github.com/jpe-ansible/ansible-collection-homebox/commit/4a812eb223c527a19febc96ff57848fd3db2a014))
+
+## Changelog
+
 Release history is maintained by release-please.
