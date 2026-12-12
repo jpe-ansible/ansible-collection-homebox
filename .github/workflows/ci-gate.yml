@@ -85,7 +85,7 @@ jobs:
   gate:
     needs: [ci, sanity, role-tests, build]
     # Always runs so a failed or cancelled job fails `gate / Merge Gate` instead of skipping it.
-    if: ${{ !cancelled() }}
+    if: ${{ always() }}
     permissions:
       contents: read
       pull-requests: read
