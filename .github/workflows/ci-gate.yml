@@ -59,7 +59,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install test dependencies
-        run: pip install pyyaml==6.0.3 jinja2==3.1.6 pytest==9.0.2
+        run: pip install pyyaml==6.0.3 jinja2==3.1.6 pytest==9.2.0
       - name: Run role tests
         run: python -m pytest -q tests
 
