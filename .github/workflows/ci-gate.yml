@@ -34,6 +34,7 @@ jobs:
   collection-ci:
     permissions:
       contents: read
+      pull-requests: read
     uses: jpe-ansible/.github/.github/workflows/_collection-ci.yml@v0
 
   role-tests:
