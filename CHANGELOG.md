@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.1...v0.1.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** fail the merge gate when a run is cancelled ([60f1ae6](https://github.com/jpe-ansible/ansible-collection-homebox/commit/60f1ae6a8fcf389a16af6f13cbe9b0a62c2eede1))
+* **ci:** fail the merge gate when a run is cancelled ([#7](https://github.com/jpe-ansible/ansible-collection-homebox/issues/7)) ([cd4c7e1](https://github.com/jpe-ansible/ansible-collection-homebox/commit/cd4c7e145f5431aea633b36d3216d908be0c4cba))
+
 ## [0.1.1](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.0...v0.1.1) (2026-12-12)
 
 
