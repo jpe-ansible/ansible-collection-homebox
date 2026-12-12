@@ -22,7 +22,7 @@ collections:
 Backups (off by default, `homebox_backup_enabled`) also need `jacobpevans.platform` from
 [ansible-collection-platform](https://github.com/jpe-ansible/ansible-collection-platform) at `v0`.
 
-## Use
+## Usage
 
 ```yaml
 - name: Configure Homebox

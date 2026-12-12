@@ -14,13 +14,17 @@ EnvironmentFile={{ homebox_config_dir }}/backup-%i.env
 # restic needs a cache directory and a unit has no $HOME, so give it a systemd-managed one.
 CacheDirectory=restic
 Environment=RESTIC_CACHE_DIR=%C/restic
+{% if homebox_database_driver == 'postgres' %}
 Environment=PGHOST={{ homebox_db_host }}
 Environment=PGPORT={{ homebox_db_port }}
 Environment=PGUSER={{ homebox_db_user }}
 Environment=PGPASSFILE={{ homebox_pgpass_file }}
+{% endif %}
 # Create the repository only when its config cannot be read. A wrong password or
 # an unreachable endpoint then fails here, and nothing is re-initialized.
 ExecStartPre=/bin/bash -c 'restic cat config >/dev/null 2>&1 || restic init'
+{% if homebox_database_driver == 'postgres' %}
 ExecStart=/bin/bash -o pipefail -c 'pg_dump -Fc {{ homebox_db_name }} | restic backup --stdin --stdin-filename homebox.dump'
+{% endif %}
 ExecStart=/usr/bin/restic backup {{ homebox_data_dir }}
 ExecStart=/usr/bin/restic forget --keep-daily {{ homebox_restic_keep_daily }} --keep-weekly {{ homebox_restic_keep_weekly }} --keep-monthly {{ homebox_restic_keep_monthly }} --prune

@@ -22,6 +22,7 @@
   ansible.builtin.include_role:
     name: jacobpevans.platform.postgres
     tasks_from: main/install_pgdg.yml
+  when: homebox_database_driver == 'postgres'
 
 - name: Install restic and the PostgreSQL client for Homebox backups
   ansible.builtin.apt:
@@ -39,6 +40,7 @@
     owner: root
     group: root
     mode: "0600"
+  when: homebox_database_driver == 'postgres'
   no_log: true
 
 - name: Write the restic repository password file
