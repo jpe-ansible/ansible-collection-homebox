@@ -138,7 +138,7 @@ argument_specs:
         description: Number of days before the service API key expires.
       homebox_backup_enabled:
         type: bool
-        default: true
+        default: false
         description: Whether to configure scheduled Homebox backups.
       homebox_backup_bucket:
         type: str
@@ -178,3 +178,65 @@ argument_specs:
         type: int
         default: 300
         description: Maximum randomized check delay in seconds.
+      homebox_restic_password:
+        type: str
+        default: ""
+        no_log: true
+        description: Restic repository password; required when backups are enabled.
+      homebox_backup_rustfs_endpoint:
+        type: str
+        default: ""
+        description: S3 endpoint URL of the primary restic repository.
+      homebox_backup_rustfs_access_key_id:
+        type: str
+        default: ""
+        no_log: true
+        description: Access key ID for the primary restic repository.
+      homebox_backup_rustfs_secret_access_key:
+        type: str
+        default: ""
+        no_log: true
+        description: Secret access key for the primary restic repository.
+      homebox_backup_rustfs_region:
+        type: str
+        default: us-east-1
+        description: Region of the primary restic repository.
+      homebox_backup_b2_endpoint:
+        type: str
+        default: ""
+        description: S3 endpoint URL of the optional offsite repository.
+      homebox_backup_b2_bucket:
+        type: str
+        default: ""
+        description: Bucket of the optional offsite repository.
+      homebox_backup_b2_access_key_id:
+        type: str
+        default: ""
+        no_log: true
+        description: Access key ID for the optional offsite repository.
+      homebox_backup_b2_secret_access_key:
+        type: str
+        default: ""
+        no_log: true
+        description: Secret access key for the optional offsite repository.
+      homebox_backup_b2_region:
+        type: str
+        description: Region of the offsite repository; derived from the endpoint by default.
+      homebox_backup_b2_enabled:
+        type: bool
+        description: Whether the offsite repository is configured; derived from its four settings by default.
+      homebox_backup_repositories:
+        type: list
+        elements: dict
+        description: >-
+          Restic repositories to back up to, each with name, enabled, bucket,
+          endpoint, access_key_id, secret_access_key and region.
+      homebox_admin_email:
+        type: str
+        default: ""
+        description: Admin account email used to mint the service API key.
+      homebox_admin_password:
+        type: str
+        default: ""
+        no_log: true
+        description: Admin account password used to mint the service API key.

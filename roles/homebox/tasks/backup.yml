@@ -5,6 +5,18 @@
 # (homebox-backup@rustfs, homebox-backup@b2), so one failure does not skip the
 # other.
 
+- name: Validate the backup settings
+  ansible.builtin.assert:
+    that:
+      - homebox_restic_password | string | length > 0
+      - homebox_backup_rustfs_endpoint | string | length > 0
+      - homebox_backup_rustfs_access_key_id | string | length > 0
+      - homebox_backup_rustfs_secret_access_key | string | length > 0
+    fail_msg: >-
+      homebox_backup_enabled needs homebox_restic_password and the homebox_backup_rustfs_* endpoint and key pair.
+    quiet: true
+  no_log: true
+
 # Configure the PostgreSQL package source before installing its client tools.
 - name: Configure the PostgreSQL package repository
   ansible.builtin.include_role:

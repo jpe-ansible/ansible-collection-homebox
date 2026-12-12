@@ -74,7 +74,7 @@ homebox_api_key_expiry_days: 365
 # --- Backups -------------------------------------------------------------------
 # Backup timers use restic. Configure repository credentials in the play's
 # variables when needed.
-homebox_backup_enabled: true
+homebox_backup_enabled: false
 homebox_backup_bucket: homebox-backups
 homebox_restic_password_file: "{{ homebox_config_dir }}/restic-password"
 homebox_pgpass_file: "{{ homebox_config_dir }}/pgpass"
@@ -85,3 +85,47 @@ homebox_backup_on_calendar: "*-*-* 06:10:00 UTC"
 homebox_check_on_calendar: "Mon *-*-* 06:35:00 UTC"
 homebox_randomized_delay_sec: 600
 homebox_check_randomized_delay_sec: 300
+
+# Restic repository password; required when backups are enabled.
+homebox_restic_password: ""
+
+# Local S3-compatible restic repository; required when backups are enabled.
+homebox_backup_rustfs_endpoint: ""
+homebox_backup_rustfs_access_key_id: ""
+homebox_backup_rustfs_secret_access_key: ""
+homebox_backup_rustfs_region: us-east-1
+
+# Optional offsite S3-compatible repository, configured only when all four values are set.
+homebox_backup_b2_endpoint: ""
+homebox_backup_b2_bucket: ""
+homebox_backup_b2_access_key_id: ""
+homebox_backup_b2_secret_access_key: ""
+# The region is derived from an endpoint of the form s3.<region>.<domain>.
+homebox_backup_b2_region: >-
+  {{ homebox_backup_b2_endpoint | regex_replace('^(https?://)?s3\.([^.]+)\..*$', '\2') | default('us-east-1', true) }}
+homebox_backup_b2_enabled: >-
+  {{ (homebox_backup_b2_endpoint | length > 0)
+     and (homebox_backup_b2_bucket | length > 0)
+     and (homebox_backup_b2_access_key_id | length > 0)
+     and (homebox_backup_b2_secret_access_key | length > 0) }}
+
+# One entry per restic repository; each enabled entry gets an environment file and a timer.
+homebox_backup_repositories:
+  - name: rustfs
+    enabled: true
+    bucket: "{{ homebox_backup_bucket }}"
+    endpoint: "{{ homebox_backup_rustfs_endpoint }}"
+    access_key_id: "{{ homebox_backup_rustfs_access_key_id }}"
+    secret_access_key: "{{ homebox_backup_rustfs_secret_access_key }}"
+    region: "{{ homebox_backup_rustfs_region }}"
+  - name: b2
+    enabled: "{{ homebox_backup_b2_enabled | bool }}"
+    bucket: "{{ homebox_backup_b2_bucket }}"
+    endpoint: "{{ homebox_backup_b2_endpoint }}"
+    access_key_id: "{{ homebox_backup_b2_access_key_id }}"
+    secret_access_key: "{{ homebox_backup_b2_secret_access_key }}"
+    region: "{{ homebox_backup_b2_region }}"
+
+# Admin account the API key tasks log in with; required when the API key is minted.
+homebox_admin_email: ""
+homebox_admin_password: ""
