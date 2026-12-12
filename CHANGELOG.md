@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.0...v0.1.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **release:** publish releases instead of leaving them as drafts ([162ad4f](https://github.com/jpe-ansible/ansible-collection-homebox/commit/162ad4f1acb5621d00b3ab9d6e8718a17a231a57))
+* **release:** publish releases instead of leaving them as drafts ([#5](https://github.com/jpe-ansible/ansible-collection-homebox/issues/5)) ([0213e59](https://github.com/jpe-ansible/ansible-collection-homebox/commit/0213e591670a8589e9cc7ab1481228f12e0b2845))
+
 ## 0.1.0 (2026-12-12)
 
 
