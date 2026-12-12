@@ -115,6 +115,7 @@ argument_specs:
         description: OpenBao address for API key storage.
       homebox_api_key_openbao_token:
         type: str
+        no_log: true
         description: OpenBao token used to store the API key.
       homebox_api_key_openbao_mount:
         type: str
@@ -143,7 +144,7 @@ argument_specs:
       homebox_backup_bucket:
         type: str
         default: homebox-backups
-        description: Bucket name for the offsite backup repository.
+        description: Bucket name for the primary restic repository.
       homebox_restic_password_file:
         type: path
         description: Path to the restic repository password file.
