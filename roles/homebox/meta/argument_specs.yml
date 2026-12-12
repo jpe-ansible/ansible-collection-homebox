@@ -1,0 +1,180 @@
+---
+argument_specs:
+  main:
+    short_description: Install and configure the Homebox service.
+    options:
+      homebox_version:
+        type: str
+        default: "0.27.1"
+        description: Homebox release version to install.
+      homebox_archive:
+        type: str
+        default: homebox_Linux_x86_64.tar.gz
+        description: Name of the Homebox release archive.
+      homebox_archive_url:
+        type: str
+        description: URL for the Homebox release archive.
+      homebox_checksums_url:
+        type: str
+        description: URL for the release checksums manifest.
+      homebox_binary_name:
+        type: str
+        default: homebox
+        description: Name of the Homebox executable.
+      homebox_download_timeout:
+        type: int
+        default: 60
+        description: Controller download timeout in seconds.
+      homebox_user:
+        type: str
+        default: homebox
+        description: System user that runs Homebox.
+      homebox_system_group:
+        type: str
+        default: homebox
+        description: System group for the Homebox service.
+      homebox_install_dir:
+        type: path
+        default: /opt/homebox
+        description: Directory where Homebox is installed.
+      homebox_binary_path:
+        type: path
+        description: Destination path for the Homebox executable.
+      homebox_config_dir:
+        type: path
+        default: /etc/homebox
+        description: Directory for Homebox configuration files.
+      homebox_env_file:
+        type: path
+        description: Path to the Homebox environment file.
+      homebox_data_dir:
+        type: path
+        default: /var/lib/homebox
+        description: Directory for Homebox application data.
+      homebox_port:
+        type: int
+        default: 7745
+        description: TCP port used by Homebox.
+      homebox_api_timeout:
+        type: int
+        default: 30
+        description: Timeout in seconds for the Homebox status check.
+      homebox_web_max_upload_size:
+        type: int
+        default: 100
+        description: Maximum web upload size in megabytes.
+      homebox_database_driver:
+        type: str
+        default: postgres
+        description: Database driver used by Homebox.
+      homebox_db_host:
+        type: str
+        default: 127.0.0.1
+        description: Database server address for PostgreSQL connections.
+      homebox_db_port:
+        type: int
+        default: 5432
+        description: Database server port for PostgreSQL connections.
+      homebox_db_name:
+        type: str
+        default: homebox
+        description: Name of the Homebox database.
+      homebox_db_user:
+        type: str
+        default: homebox
+        description: PostgreSQL username used by Homebox.
+      homebox_db_password:
+        type: str
+        default: ""
+        required: false
+        no_log: true
+        description: PostgreSQL password used by Homebox.
+      homebox_db_ssl_mode:
+        type: str
+        default: disable
+        description: TLS mode for PostgreSQL connections.
+      homebox_sqlite_path:
+        type: path
+        description: Path and options for the SQLite database.
+      homebox_options_allow_registration:
+        type: bool
+        default: true
+        description: Whether new Homebox accounts can register.
+      homebox_api_key_pepper:
+        type: str
+        default: ""
+        required: false
+        no_log: true
+        description: Server-side secret used to hash Homebox API keys.
+      homebox_api_key_publish_openbao:
+        type: bool
+        default: false
+        description: Whether to publish the generated API key to OpenBao.
+      homebox_api_key_openbao_addr:
+        type: str
+        description: OpenBao address for API key storage.
+      homebox_api_key_openbao_token:
+        type: str
+        description: OpenBao token used to store the API key.
+      homebox_api_key_openbao_mount:
+        type: str
+        default: secret
+        description: Key-value mount for API key storage.
+      homebox_api_key_openbao_path:
+        type: str
+        default: homebox/main/rw
+        description: Path for the stored Homebox API key.
+      homebox_api_key_openbao_field:
+        type: str
+        default: API_KEY
+        description: Field that stores the Homebox API key.
+      homebox_api_key_name:
+        type: str
+        default: automation-rw
+        description: Name used to identify the Homebox API key.
+      homebox_api_key_expiry_days:
+        type: int
+        default: 365
+        description: Number of days before the service API key expires.
+      homebox_backup_enabled:
+        type: bool
+        default: true
+        description: Whether to configure scheduled Homebox backups.
+      homebox_backup_bucket:
+        type: str
+        default: homebox-backups
+        description: Bucket name for the offsite backup repository.
+      homebox_restic_password_file:
+        type: path
+        description: Path to the restic repository password file.
+      homebox_pgpass_file:
+        type: path
+        description: Path to the PostgreSQL client password file.
+      homebox_restic_keep_daily:
+        type: int
+        default: 14
+        description: Number of daily restic snapshots to retain.
+      homebox_restic_keep_weekly:
+        type: int
+        default: 8
+        description: Number of weekly restic snapshots to retain.
+      homebox_restic_keep_monthly:
+        type: int
+        default: 24
+        description: Number of monthly restic snapshots to retain.
+      homebox_backup_on_calendar:
+        type: str
+        default: "*-*-* 06:10:00 UTC"
+        description: Systemd calendar expression for backups.
+      homebox_check_on_calendar:
+        type: str
+        default: "Mon *-*-* 06:35:00 UTC"
+        description: Systemd calendar expression for repository checks.
+      homebox_randomized_delay_sec:
+        type: int
+        default: 600
+        description: Maximum randomized backup delay in seconds.
+      homebox_check_randomized_delay_sec:
+        type: int
+        default: 300
+        description: Maximum randomized check delay in seconds.

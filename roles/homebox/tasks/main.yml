@@ -1,17 +1,14 @@
 ---
 # Homebox native install. The controller stages the checksum-verified release
-# archive (LXCs here are firewalled outbound-internal-only), extracts the single
-# binary, and copies it to the target — the same controller-staging pattern as
-# roles/vikunja.
+# archive, extracts the single binary, and copies it to the target.
 
 - name: Validate Homebox secrets are set
-  ansible.builtin.include_role:
-    name: dryvist.homelab.openbao_secrets
-    tasks_from: assert_nonempty.yml
-  vars:
-    openbao_secrets_required_vars:
-      - homebox_db_password
-      - homebox_api_key_pepper
+  ansible.builtin.assert:
+    that:
+      - homebox_db_password | default('') | string | length > 0
+      - homebox_api_key_pepper | default('') | string | length > 0
+    fail_msg: homebox_db_password and homebox_api_key_pepper must be non-empty when the database driver is postgres.
+    quiet: true
   when: homebox_database_driver == 'postgres'
 
 - name: Create homebox system group
@@ -30,8 +27,8 @@
     create_home: false
     state: present
 
-# The data directory is a persistent mount provisioned by tofu-proxmox. These
-# tasks set ownership and mode on it and never create the mount itself.
+# The data directory is expected to use persistent storage. These tasks set
+# ownership and mode without provisioning the storage.
 - name: Create Homebox directories
   ansible.builtin.file:
     path: "{{ item.path }}"

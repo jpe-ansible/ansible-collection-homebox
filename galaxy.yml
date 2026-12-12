@@ -1,0 +1,45 @@
+---
+namespace: jacobpevans
+name: homebox
+version: 0.0.0  # x-release-please-version
+readme: README.md
+authors:
+  - jpe-ansible
+description: >-
+  Ansible collection that installs and configures the Homebox home inventory
+  app as a native service with restic backups.
+license:
+  - Apache-2.0
+dependencies: {}
+tags:
+  - application
+  - ansible
+  - homebox
+  - inventory
+  - selfhosted
+repository: https://github.com/jpe-ansible/ansible-collection-homebox
+issues: https://github.com/jpe-ansible/ansible-collection-homebox/issues
+build_ignore:
+  - "*.tar.gz"
+  - .DS_Store
+  - .token-limits.yaml
+  - .gitleaksignore
+  - .worktrees
+  - .direnv
+  - .github
+  - .envrc
+  - .ansible
+  - .ansible-lint
+  - .yamllint
+  - .markdownlint-cli2.yaml
+  - .pre-commit-config.yaml
+  - .readme-validator.yaml
+  - .release-please-manifest.json
+  - release-please-config.json
+  - renovate.json
+  - flake.nix
+  - flake.lock
+  - molecule
+  - tests
+  - docs
+  - .config
