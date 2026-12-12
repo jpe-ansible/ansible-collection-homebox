@@ -1,10 +1,9 @@
 ---
 galaxy_info:
-  author: JacobPEvans
+  author: jpe-ansible
   description: >-
-    Homebox home inventory (sysadminsmedia/homebox) — native single Go binary,
-    web and API on one port, state in the shared native Postgres cluster,
-    documents on a persistent bind mount, with local and offsite restic backups.
+    Homebox home inventory (sysadminsmedia/homebox) as a native service, with
+    a PostgreSQL or SQLite database and optional restic backups.
   license: Apache-2.0
   min_ansible_version: "2.19"
   platforms:
