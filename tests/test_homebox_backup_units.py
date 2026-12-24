@@ -40,6 +40,10 @@ class HomeboxBackupUnits(unittest.TestCase):
                 self.assertIn("CacheDirectory=restic\n", unit)
                 self.assertIn("Environment=RESTIC_CACHE_DIR=%C/restic\n", unit)
 
+    def test_backup_unit_removes_stale_locks_right_before_it_prunes(self):
+        unit = ENV.from_string((ROLE / "templates" / "homebox-backup@.service.j2").read_text()).render(**CONTEXT)
+        self.assertIn("ExecStart=/usr/bin/restic unlock\nExecStart=/usr/bin/restic forget ", unit)
+
 
 if __name__ == "__main__":
     unittest.main()
