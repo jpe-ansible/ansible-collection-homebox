@@ -27,4 +27,7 @@ ExecStartPre=/bin/bash -c 'restic cat config >/dev/null 2>&1 || restic init'
 ExecStart=/bin/bash -o pipefail -c 'pg_dump -Fc {{ homebox_db_name }} | restic backup --stdin --stdin-filename homebox.dump'
 {% endif %}
 ExecStart=/usr/bin/restic backup {{ homebox_data_dir }}
+# Pruning needs an exclusive lock. unlock removes only stale locks, never one a
+# running restic still refreshes.
+ExecStart=/usr/bin/restic unlock
 ExecStart=/usr/bin/restic forget --keep-daily {{ homebox_restic_keep_daily }} --keep-weekly {{ homebox_restic_keep_weekly }} --keep-monthly {{ homebox_restic_keep_monthly }} --prune
