@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **homebox:** remove stale restic locks before pruning ([#13](https://github.com/jpe-ansible/ansible-collection-homebox/issues/13)) ([7541a1c](https://github.com/jpe-ansible/ansible-collection-homebox/commit/7541a1cc13ddd7572472e2adad68ed9cde7e739d))
+
 ## [0.1.2](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.1...v0.1.2) (2026-12-12)
 
 
