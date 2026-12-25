@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.3...v0.1.4) (2026-12-25)
+
+
+### Bug Fixes
+
+* **homebox:** write uploads beside their target ([#15](https://github.com/jpe-ansible/ansible-collection-homebox/issues/15)) ([814c5b5](https://github.com/jpe-ansible/ansible-collection-homebox/commit/814c5b50f626390b892c4666429ed3ba82b5d102))
+
 ## [0.1.3](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.2...v0.1.3) (2026-12-24)
 
 
