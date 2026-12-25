@@ -18,6 +18,8 @@ tags:
   - inventory
   - selfhosted
 repository: https://github.com/jpe-ansible/ansible-collection-homebox
+documentation: https://github.com/jpe-ansible/ansible-collection-homebox
+homepage: https://github.com/jpe-ansible/ansible-collection-homebox
 issues: https://github.com/jpe-ansible/ansible-collection-homebox/issues
 build_ignore:
   - "*.tar.gz"
