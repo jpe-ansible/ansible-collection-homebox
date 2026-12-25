@@ -49,7 +49,7 @@
           - "'HBOX_MODE=production' in homebox_verify_env_text"
           - "'HBOX_WEB_PORT=7745' in homebox_verify_env_text"
           - "'HBOX_WEB_MAX_UPLOAD_SIZE=100' in homebox_verify_env_text"
-          - "'HBOX_STORAGE_CONN_STRING=file:///var/lib/homebox' in homebox_verify_env_text"
+          - "'HBOX_STORAGE_CONN_STRING=file:///var/lib/homebox?no_tmp_dir=true' in homebox_verify_env_text"
           - "'HBOX_DATABASE_DRIVER=sqlite3' in homebox_verify_env_text"
           - "'HBOX_AUTH_API_KEY_PEPPER=' in homebox_verify_env_text"
           - "'HBOX_OPTIONS_TRUST_PROXY=true' in homebox_verify_env_text"
