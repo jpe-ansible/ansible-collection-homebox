@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.4...v0.2.0) (2026-12-25)
+
+
+### Features
+
+* meet the Ansible collection requirements ([#18](https://github.com/jpe-ansible/ansible-collection-homebox/issues/18)) ([133f16a](https://github.com/jpe-ansible/ansible-collection-homebox/commit/133f16a97cd74fea96911f0340e630066543c2f2))
+
 ## [0.1.4](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.3...v0.1.4) (2026-12-25)
 
 
