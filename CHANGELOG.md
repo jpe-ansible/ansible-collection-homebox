@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.2.0...v0.2.1) (2026-12-27)
+
+
+### Performance
+
+* **ci:** run Ansible lint once ([#20](https://github.com/jpe-ansible/ansible-collection-homebox/issues/20)) ([5156fbe](https://github.com/jpe-ansible/ansible-collection-homebox/commit/5156fbef76e3822fb6a41c126140ff9ff5e3d5b1))
+
 ## [0.2.0](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.1.4...v0.2.0) (2026-12-25)
 
 
