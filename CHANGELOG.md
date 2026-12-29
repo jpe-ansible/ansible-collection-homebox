@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.2.1...v0.2.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **galaxy:** ship only the files of the collection ([#22](https://github.com/jpe-ansible/ansible-collection-homebox/issues/22)) ([50f6c0b](https://github.com/jpe-ansible/ansible-collection-homebox/commit/50f6c0b988b4cdc1c637039a46c4dba99b10727d))
+
 ## [0.2.1](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.2.0...v0.2.1) (2026-12-27)
 
 
