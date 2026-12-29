@@ -13,7 +13,6 @@ license:
 dependencies: {}
 tags:
   - application
-  - ansible
   - homebox
   - inventory
   - selfhosted
@@ -45,3 +44,6 @@ build_ignore:
   - tests
   - docs
   - .config
+  - .gitignore
+  - VERSION
+  - requirements*
