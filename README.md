@@ -8,6 +8,8 @@ Ansible collection that installs and configures the Homebox home inventory app a
 | --- | --- | --- |
 | [homebox](roles/homebox/README.md) | Installs and configures Homebox as a native service with restic backups. | Debian 12, Debian 13 |
 
+Systems are those that the role metadata declares or a Molecule scenario runs.
+
 The homebox role downloads an x86_64 binary archive.
 
 ## Install
