@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - "homebox - skip the health probe when the service task is skipped in check mode."
+  - "Molecule - limit the boot wait to five minutes."
