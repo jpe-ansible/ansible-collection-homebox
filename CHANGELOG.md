@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.2.2...v0.2.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **homebox:** read the status only when the service task ran ([#24](https://github.com/jpe-ansible/ansible-collection-homebox/issues/24)) ([72a70de](https://github.com/jpe-ansible/ansible-collection-homebox/commit/72a70dea47669266f9766e56101c14407d021e22))
+
 ## [0.2.2](https://github.com/jpe-ansible/ansible-collection-homebox/compare/v0.2.1...v0.2.2) (2026-12-29)
 
 
