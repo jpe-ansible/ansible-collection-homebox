@@ -2,11 +2,15 @@
 
 Ansible collection that installs and configures the Homebox home inventory app as a native service with restic backups.
 
-## Roles
+## Supported systems
 
-| Role | Purpose |
-| --- | --- |
-| jacobpevans.homebox.homebox | Installs and configures Homebox as a native service with restic backups. |
+| Role | Purpose | Systems |
+| --- | --- | --- |
+| [homebox](roles/homebox/README.md) | Installs and configures Homebox as a native service with restic backups. | Debian 12, Debian 13 |
+
+Systems are those that the role metadata declares or a Molecule scenario runs.
+
+The homebox role downloads an x86_64 binary archive.
 
 ## Install
 
@@ -56,6 +60,6 @@ python -m pytest tests
 - Releases follow semantic versioning; see [CHANGELOG.md](CHANGELOG.md) for release history.
 - See the [Ansible collection contributor guide](https://docs.ansible.com/projects/ansible/latest/community/collection_contributors/index.html).
 
-## Licence
+## License
 
 Apache-2.0
