@@ -156,8 +156,8 @@
   changed_when: false
   check_mode: false
   when: >-
-    not ansible_check_mode or
-    not (homebox_service.changed | default(false))
+    homebox_service is not skipped and
+    (not ansible_check_mode or not homebox_service.changed)
 
 # API-key calls require the service to answer first, and only run when this
 # converge has OpenBao write credentials available. Tags on include_tasks do not
